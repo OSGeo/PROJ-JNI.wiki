@@ -25,11 +25,15 @@ The `*.so` file may have a different name depending on the host operating system
 * `geoapi-3.0.2.jar` (a dependency)
 * `unit-api-2.1.3.jar` (a dependency)
 
-Only the `*.jar` files need to be kept.
-A copy of the `*.so` file is bundled inside the `proj-*.jar` file.
+Only the `*.jar` files need to be kept
+(a copy of the `*.so` file is bundled inside the `proj-*.jar` file).
+The JAR files should be kept together in the same directory for allowing automatic completion of class path
+(e.g. for running the [example](https://github.com/OSGeo/PROJ-JNI/tree/main/example) without specifying the dependencies).
+That directory can be anywhere.
 
-It is recommended to add a JSR-385 (Units of Measurement) implementation with the JAR files.
+It is recommended to add a JSR-385 (Units of Measurement) implementation on the class path.
 PROJ-JNI accepts any implementation. Examples are
 [Indriya](https://github.com/unitsofmeasurement/indriya/) and
-[Seshat](https://github.com/unitsofmeasurement/seshat/).
-The latter has support for a few EPSG codes for Units of Measurement.
+[Seshat](https://github.com/unitsofmeasurement/seshat/). The latter supports
+[some EPSG codes](https://unitsofmeasurement.github.io/seshat/api/tech.uom.seshat/tech/uom/seshat/Units.html#valueOfEPSG(int))
+for Units of Measurement.
