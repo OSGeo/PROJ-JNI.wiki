@@ -3,7 +3,7 @@ This page contains notes about PROJ-JNI development.
 
 ## Branches
 The project contains 3 branches:
-* `main` is where developments happen. The Java classes implement GeoAPI 3.0.1 interfaces.
+* `main` is where developments happen. The Java classes implement GeoAPI 3.0.2 interfaces.
 * `geoapi-4.0` is a port of `main` to a milestone of GeoAPI 4.0 interfaces. Since GeoAPI 4 is not yet released, this branch is not ready for release neither. GIGS tests are on this branch.
 * `gh-pages` contains the Javadoc and installation instructions.
 
