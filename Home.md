@@ -10,6 +10,12 @@ The project contains 3 branches:
   Since GeoAPI 4 is not yet released, this branch is not ready for release neither.
 * `gh-pages` contains the Javadoc and installation instructions.
 
+## Tests
+The project contains a few JUnit tests on its own.
+Those tests are executed as part of the Maven build.
+More tests are available in separated project.
+See [GIGS tests](GIGS-tests) for more details.
+
 ## Release management
 For performing a release:
 * Create a temporary branch.

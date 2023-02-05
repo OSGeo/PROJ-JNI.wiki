@@ -7,7 +7,7 @@ This page describes how to run the tests.
 # Installation and execution
 
 1. [Install PROJ-JNI](Install) if not already done.
-2. [Install GIGS through GeoAPI](https://github.com/IOGP-GIGS/GIGSGeoAPI) if not already done.
+2. [Install GIGS runner through GeoAPI](https://github.com/IOGP-GIGS/GIGSGeoAPI) if not already done.
 3. Execute `mvn exec:java` in the `GIGSGeoAPI` directory.
 4. In the file chooser, browse to the `PROJ-JNI/target` directory and select the two following files (ignoring version number):
    * `proj.jar` — the PROJ-JNI main code.
@@ -28,9 +28,9 @@ Disabled aspects are listed there:
 
 * [GIGS.properties](https://github.com/OSGeo/PROJ-JNI/blob/main/src/main/resources/META-INF/GIGS.properties)
 
-When some aspect of the tests are disabled,
+When some aspects of a test are disabled,
 the green line in above image appears shorter.
-When a test is fully skipped, it appears in grey.
+When a test is fully skipped, the line appears in gray.
 
 
 # Test failures

@@ -24,6 +24,7 @@ The `*.so` file may have a different name depending on the host operating system
 * `libproj-binding.so`
 * `geoapi-3.0.2.jar` (a dependency)
 * `unit-api-2.1.3.jar` (a dependency)
+* `seshat-1.3.jar` (copied for convenience but can be ignored – see below)
 
 Only the `*.jar` files need to be kept
 (a copy of the `*.so` file is bundled inside the `proj-*.jar` file).
