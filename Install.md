@@ -20,7 +20,7 @@ mvn install
 The results will be the following files in the `target` directory.
 The `*.so` file may have a different name depending on the host operating system.
 
-* `proj-1.0-SNAPSHOT.jar`
+* `proj-2.0-SNAPSHOT.jar`
 * `libproj-binding.so`
 * `geoapi-3.0.2.jar` (a dependency)
 * `unit-api-2.1.3.jar` (a dependency)

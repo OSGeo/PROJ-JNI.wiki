@@ -18,7 +18,14 @@ See [GIGS tests](GIGS-tests) for more details.
 
 ## Release management
 For performing a release:
-* Create a temporary branch.
-* Replace `1.0-SNAPSHOT` by the actual version number (2 occurrences).
-* Remove the `-Xlint:all` and `-Xdoclint:all` options in the `pom.xml` file.
-* Tag, then delete the temporary branch.
+* Replace `2.1-SNAPSHOT` by the actual version number (3 occurrences).
+* Run `mvn clean install javadoc:javadoc`.
+* Verify `main/target/site/apidocs/index.html` in a browser.
+* If successful, commit, tag as `2.1` and push. Otherwise abort.
+* Move `main/target/site/apidocs/*` to the `gh-pages` branch (replace all previous content) and push.
+* Change again the version numbers that were replaced in the first step: set to `2.2-SNAPSHOT`.
+* Test with `mvn clean install javadoc:javadoc`. If successful, commit and push.
+* Close the [milestone on GitHub](https://github.com/OSGeo/PROJ-JNI/milestones) and create a new one for next release.
+* Create a release from the [tag on GitHub](https://github.com/OSGeo/PROJ-JNI/tags).
+* Edit this wiki page: replace occurrences of `2.2` by `2.3` then occurrences of `2.1` by `2.2`.
+* Make an announcement on [GitHub discussions](https://github.com/OSGeo/PROJ-JNI/discussions).
