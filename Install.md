@@ -38,3 +38,40 @@ PROJ-JNI accepts any implementation. Examples are
 [Seshat](https://github.com/unitsofmeasurement/seshat/). The latter supports
 [some EPSG codes](https://unitsofmeasurement.github.io/seshat/api/tech.uom.seshat/tech/uom/seshat/Units.html#valueOfEPSG(int))
 for Units of Measurement.
+
+
+## Build and run in Windows environment
+
+In environments where the native libraries are not installed by a package manager,
+PROJ and its dependencies may not be found automatically.
+If compilation produces many _"unresolved external symbol"_ errors,
+then the build can be patched as below:
+
+* Defines `OSGEO4W_DIR` as an environment variable set to the directory where native OSGeo libraries are found.
+* Open the `src/main/cpp/CMakeLists.txt` file.
+* Find the `find_library(PROJLIB proj)` line.
+* Insert the following lines after above `find` line:
+
+```cmake
+# Set explicitly on Windows because `find_library()` did not work.
+set (PROJLIB $ENV{OSGEO4W_DIR}/lib/proj.lib)
+set (PROJINC $ENV{OSGEO4W_DIR}/include)
+```
+
+Above should fixes compilation, but execution may still fail.
+In Windows environment, it may be necessary to load dependencies explicitly before to load the PROJ library.
+It can be done as below:
+
+* Open the `src/main/java/org/osgeo/proj/NativeResource.java` file.
+* Find the `System.load(path);` line.
+* Replace by the following (adjust paths as needed):
+
+```java
+System.load("/path/to/sqlite3.dll");
+System.load("/path/to/libcurl.dll");
+System.load("/path/to/zlib1.dll");
+System.load("/path/to/jpeg62.dll");
+System.load("/path/to/lzma.dll");
+System.load("/path/to/tiff.dll");
+System.load("/path/to/proj.dll");
+```
