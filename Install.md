@@ -60,11 +60,7 @@ set (PROJINC $ENV{OSGEO4W_DIR}/include)
 
 Above should fixes compilation, but execution may still fail.
 In Windows environment, it may be necessary to load dependencies explicitly before to load the PROJ library.
-It can be done as below:
-
-* Open the `src/main/java/org/osgeo/proj/NativeResource.java` file.
-* Find the `System.load(path);` line.
-* Replace by the following (adjust paths as needed):
+It can be done by adding the following lines in the application code, before any call to PROJ-JNI:
 
 ```java
 System.load("/path/to/sqlite3.dll");
