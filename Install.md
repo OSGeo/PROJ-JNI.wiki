@@ -7,8 +7,9 @@ For now it has to be built from sources.
 The steps are:
 
 * Install Java 11 or later.
-* [Install PROJ](https://proj.org/install.html)
-* [Install Apache Maven](https://maven.apache.org/install.html)
+* [Install PROJ](https://proj.org/install.html).
+* If the `proj-devel` package is not included in above installation, install it in the same way as the `proj` package.
+* [Install Apache Maven](https://maven.apache.org/install.html).
 * Clone PROJ-JNI and compile:
 
 ```shell
